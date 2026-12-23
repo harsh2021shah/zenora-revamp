@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenOraGroup: website under maintenance</title>
+<meta name="description" content="The ZenOraGroup website is being updated. We do website development, digital marketing and AI automation. You can still reach us by email.">
+<link rel="canonical" href="https://zenoragroup.org/">
+<meta name="theme-color" content="#eee9e9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zenoragroup.org/">
+<meta property="og:title" content="ZenOraGroup: our website is being rebuilt">
+<meta property="og:description" content="Website development, digital marketing and AI automation. The new site is on its way.">
+<meta property="og:image" content="https://zenoragroup.org/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pacifico.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("assets/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pacifico";
+  src: url("assets/pacifico.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #14263a;
+  --ink-soft: #3c4f63;
+  --berry: #a01c34;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto auto minmax(26rem, 1fr);
+  background: linear-gradient(150deg, #f3ebe8, #dfe5ee 55%, #ccd8e7);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+main { display: contents; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.scene canvas { visibility: visible; }
+header, .notice, .garden { position: relative; padding-inline: var(--gutter); }
+header { padding-block: clamp(1.25rem, 3vh, 2rem); font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; }
+.notice {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(.75rem, 3vh, 2.25rem) clamp(1.75rem, 4vh, 2.75rem);
+}
+h1 {
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.notice p { max-width: 34em; color: var(--ink-soft); text-wrap: pretty; }
+.notice a {
+  display: inline-block;
+  margin-top: .5rem;
+  padding-block: .35rem;
+  color: var(--berry);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  text-underline-offset: .22em;
+  text-decoration-thickness: 2px;
+}
+.notice a:hover { color: var(--ink); }
+.notice a:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; border-radius: 2px; }
+
+.garden {
+  display: grid;
+  grid-template-rows: auto minmax(27rem, 1fr);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.greeting {
+  justify-self: center;
+  align-self: center;
+  margin-top: 4rem;
+  font-family: "Pacifico", cursive;
+  font-size: clamp(1.8rem, 9.4vw, 4rem);
+  line-height: 1.45;
+  text-align: center;
+  white-space: nowrap;
+  color: #6f86a3;
+}
+.greeting span { display: block; }
+.scene .greeting { color: transparent; }
+.stones { position: relative; list-style: none; padding: 0; }
+.stones li {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(8.75rem, 14.5vw, 13.5rem);
+  aspect-ratio: 1.3;
+  display: grid;
+  place-content: center;
+  min-height: 0;
+  padding: 1.6rem .75rem 0;
+  text-align: center;
+  color: #fff;
+  background: #2b3a48;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.15;
+}
+.scene .stones li { background: none; }
+.stones li:nth-child(1) { left: 23%; top: 27%; }
+.stones li:nth-child(2) { left: 77%; top: 48%; }
+.stones li:nth-child(3) { left: 27%; top: 79%; }
+
+@media (min-width: 60rem) {
+  .notice { grid-template-columns: 1.5fr 1fr; align-items: end; }
+  .garden { grid-template: 1fr / 1fr 1fr; }
+  .greeting { margin-top: 0; font-size: clamp(2.9rem, 4.6vw, 5.2rem); }
+  .stones li { padding-top: 2.4rem; }
+  .stones li:nth-child(1) { left: 31%; top: 28%; }
+  .stones li:nth-child(2) { left: 83%; top: 40%; }
+  .stones li:nth-child(3) { left: 51%; top: 75%; }
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="flakes" aria-hidden="true"></canvas>
+
+<header>ZenOraGroup</header>
+
+<main>
+  <section class="notice">
+    <h1>Our website is being rebuilt.</h1>
+    <div>
+      <p>ZenOraGroup.org is offline for updates and maintenance while we put the new site together. Need us before then? Send an email.</p>
+      <a href="mailto:support@zenoragroup.org">support@zenoragroup.org</a>
+    </div>
+  </section>
+
+  <section class="garden" aria-label="Season’s greetings and what we do">
+    <p class="greeting"><span>Merry Christmas</span> <span>&amp; happy New Year</span></p>
+    <ul class="stones">
+      <li>Website development</li>
+      <li>Digital marketing</li>
+      <li>AI automation</li>
+    </ul>
+  </section>
+</main>
+
+<script id="frag" type="x-shader/x-fragment">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 size;        // page size in CSS px
+uniform float scale;      // device px per CSS px
+uniform float gap;        // furrow spacing
+uniform float top;        // where the raked garden begins
+uniform float reveal;     // x position of the opening rake pass
+uniform vec4 things[4];   // centre and radii: greeting first, then the stones
+uniform sampler2D trail;  // visitor's rake marks: g = height, a = coverage
+uniform sampler2D letters;
+
+const vec3 SUN = vec3(-.64, -.52, .565);
+
+float hash(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+float fbm(vec2 p) { return noise(p) * .55 + noise(p * 2.1 + 7.) * .29 + noise(p * 4.3 + 3.) * .16; }
+
+float ellipse(vec2 p, vec2 r) {
+  float a = length(p / r), b = length(p / (r * r));
+  return a * (a - 1.) / max(b, 1e-5);
+}
+float groove(float px, float gap) {
+  float c = .5 + .5 * cos(6.28318 * px / gap);
+  return c * (1.35 - .35 * c);
+}
+
+// Snow surface height in px at p.
+float snow(vec2 p) {
+  float line = p.y - top, rings = 0., calm = 1., ringPx = 0., seam = 1.;
+  for (int i = 0; i < 4; i++) {
+    vec2 q = p - things[i].xy, r = things[i].zw;
+    float d = ellipse(q, r);
+    float count = i == 0 ? 2. : 3.;
+    vec2 R = r + gap * count;
+    vec2 n = q / R;
+    line -= q.y / max(dot(n, n), 1.) * (i == 0 ? .8 : 1.);
+    seam = d < gap * count ? 1. : seam;
+    seam *= smoothstep(0., 5., abs(d - gap * count));
+    if (d < gap * count) { rings = 1.; ringPx = d; if (i == 0) calm = smoothstep(-6., 4., d); }
+  }
+  float edge = smoothstep(0., 10., p.y - top - 5. * sin(p.x * .011) - 3. * sin(p.x * .027));
+  float on = edge * calm * smoothstep(0., 46., reveal - p.x);
+  float h = .18 * gap * mix(1., mix(groove(line, gap), groove(ringPx + gap * .5, gap), rings), on * seam);
+
+  vec2 uv = p / size;
+  vec4 t = texture2D(trail, uv);
+  float cover = smoothstep(.15, .85, t.a) * edge * calm;
+  h = mix(h, 4. * t.g / max(t.a, .01), cover);
+
+  h -= 5.5 * texture2D(letters, uv).r * smoothstep(0., 90., reveal - p.x);
+  return h + 5. * noise(p * .017) + .55 * noise(p * .16) + .2 * noise(p * .7);
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * scale - gl_FragCoord.y) / scale;
+  float e = .8;
+  float h = snow(p);
+  vec3 n = normalize(vec3(h - snow(p + vec2(e, 0)), h - snow(p + vec2(0, e)), e * 1.25));
+  float light = max(dot(n, SUN), 0.) / .565;
+
+  // Warm low sun from the top left, blue sky filling the shade.
+  float across = clamp((p.x / size.x + p.y / size.y) * .5, 0., 1.);
+  vec3 flatTone = mix(vec3(.957, .925, .912), vec3(.815, .862, .925), across);
+  vec3 lit = mix(vec3(1., .985, .955), vec3(.985, .965, .955), across);
+  vec3 shade = mix(vec3(.60, .665, .775), vec3(.47, .56, .70), across);
+  vec3 col = light < 1. ? mix(shade, flatTone, light) : mix(flatTone, lit, min((light - 1.) * 1.9, 1.));
+  col -= .13 * texture2D(letters, p / size).r * vec3(1.5, 1.1, .7) * step(p.x, reveal);
+  col += step(.9985, hash(floor(p * 1.1))) * .35 * step(1., light);
+
+  // Long soft shadows, then the stones themselves.
+  vec2 S = normalize(-SUN.xy);
+  float dark = 0.;
+  for (int i = 1; i < 4; i++) {
+    vec2 q = p - things[i].xy, r = things[i].zw;
+    float len = r.y * 1.15;
+    float t = clamp(dot(q, S) / len, 0., 1.);
+    float rho = length((q - S * t * len) / (r * (1. - .22 * t)));
+    dark = max(dark, (1. - smoothstep(.98 - .12 * t, 1.03 + .24 * t, rho)) * (1. - .35 * t));
+    dark = max(dark, .4 * (1. - smoothstep(0., 13., ellipse(q, r))));
+  }
+  col = mix(col, col * vec3(.50, .60, .78), dark * .85);
+
+  for (int i = 1; i < 4; i++) {
+    float seed = float(i) * 2.4;
+    vec2 r = things[i].zw, q = (p - things[i].xy) / r;
+    float a = atan(q.y, q.x);
+    float rho = length(q) / (1. + .035 * sin(2. * a + seed) + .03 * sin(3. * a + seed * 2.));
+    float aa = 1.2 / r.y;
+
+    // Snow settled on the crown: it hangs over the outline and ends in a soft lip.
+    float lip = -.20 - .34 * q.x * q.x + .13 * (noise(vec2(q.x * 3. + seed * 5., seed)) - .5) * 2.;
+    float depth = lip - q.y;
+    rho -= .085 * smoothstep(-.02, .3, depth);
+    if (rho < 1. + aa) {
+      float in1 = min(rho, 1.);
+      vec2 g = p * .07 + seed * 9.;
+      float rough = fbm(g);
+      vec2 bump = vec2(fbm(g + vec2(.15, 0)) - rough, fbm(g + vec2(0, .15)) - rough);
+      vec3 sn = normalize(vec3(q * (.75 + .9 * in1 * in1) - bump * 2.4, sqrt(max(1. - in1 * in1, 0.)) + .12));
+      float sl = max(dot(sn, SUN), 0.);
+      vec3 rock = mix(vec3(.105, .15, .20), vec3(.20, .245, .29), rough);
+      vec3 stone = rock * .72 + rock * vec3(1.75, 1.4, 1.1) * sl;
+      // Snow light bouncing back onto the underside.
+      stone += vec3(.13, .18, .26) * pow(in1, 7.) * smoothstep(-.1, .8, q.y);
+      stone *= 1. - .5 * smoothstep(-.16, 0., depth);
+
+      float roll = smoothstep(0., .24, depth);
+      vec3 cn = normalize(vec3(q.x * (.5 + .7 * in1 * in1), mix(1.3, -.1, roll) + q.y * .5 * in1, .85));
+      float cl = max(dot(cn, SUN), 0.) / .565;
+      vec3 capCol = mix(shade, mix(flatTone, lit, .85), smoothstep(.0, 1.2, cl));
+      stone = mix(stone, capCol, smoothstep(0., aa * 1.6, depth));
+      col = mix(col, stone, 1. - smoothstep(1. - aa, 1. + aa, rho));
+    }
+  }
+  gl_FragColor = vec4(col + (hash(p + .5) - .5) * .008, 1.);
+}
+</script>
+
+<script>
+// A snow-covered zen garden. The snow is a height map lit by a low sun, so the
+// furrows, the pressed greeting and the visitor's own rake marks all catch light.
+(() => {
+  const $ = s => document.querySelector(s);
+  const body = document.body, garden = $('.garden'), greeting = $('.greeting');
+  const lines = [...greeting.children], stones = [...document.querySelectorAll('.stones li')];
+
+  // The greeting retires itself once the season is over.
+  const today = new Date();
+  if (today >= new Date(2027, 0, 16)) { lines[0].textContent = 'Fresh snow,'; lines[1].textContent = 'fresh start'; }
+
+  const canvas = $('#snow');
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+  if (!gl) return;
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }'));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, $('#frag').textContent));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { canvas.remove(); return; }
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.bindAttribLocation(program, 0, 'p');
+  gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
+  const u = name => gl.getUniformLocation(program, name);
+  const at = { size: u('size'), scale: u('scale'), top: u('top'), gap: u('gap'), reveal: u('reveal'), things: u('things') };
+
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  const texture = (unit, name) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+      [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.uniform1i(u(name), unit);
+    const c = document.createElement('canvas');
+    return { c, x: c.getContext('2d'), upload() {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    } };
+  };
+  const trail = texture(0, 'trail'), letters = texture(1, 'letters');
+
+  const flakes = $('#flakes'), fx = flakes.getContext('2d');
+  let W = 0, H = 0, dpr = 1, dirty = true, trailDirty = false, reveal = calm ? 1 : 0, began = 0;
+  let path = [], lastRake = -1e9, lastFade = 0, drift = [];
+
+  function layout() {
+    W = body.clientWidth; H = body.offsetHeight;
+    const real = devicePixelRatio || 1;
+    // Keep the lit surface to a sensible pixel count on large or dense screens.
+    dpr = Math.max(.75, Math.min(real, 2, Math.sqrt(3.6e6 / (W * H))));
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    const origin = body.getBoundingClientRect();
+    const oval = (el, padX, padY) => {
+      const r = el.getBoundingClientRect();
+      return [r.left - origin.left + r.width / 2, r.top - origin.top + r.height / 2, r.width / 2 * padX, r.height / 2 * padY];
+    };
+    gl.uniform2f(at.size, W, H);
+    gl.uniform1f(at.scale, dpr);
+    gl.uniform1f(at.gap, W < 700 ? 11 : 15);
+    gl.uniform1f(at.top, garden.getBoundingClientRect().top - origin.top + 8);
+    gl.uniform4fv(at.things, [...oval(greeting, 1.2, 1.14), ...stones.flatMap(s => oval(s, 1, 1))]);
+
+    // Greeting as a height map: nested strokes give each letter sloping sides.
+    const { c, x } = letters;
+    c.width = canvas.width; c.height = canvas.height;
+    x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
+    x.scale(dpr, dpr);
+    x.font = `${getComputedStyle(greeting).fontSize} Pacifico, cursive`;
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = x.lineCap = 'round';
+    const put = fn => lines.forEach(l => { const [cx, cy] = oval(l, 1, 1); fn(l.textContent, cx, cy); });
+    const slope = parseFloat(getComputedStyle(greeting).fontSize) * .07;
+    for (let i = 12; i > 0; i--) {
+      const w = slope * i / 12, g = Math.round(255 * (1 - i / 13));
+      x.strokeStyle = `rgb(${g},${g},${g})`; x.lineWidth = w;
+      put((s, a, b) => x.strokeText(s, a, b));
+    }
+    x.fillStyle = '#fff';
+    put((s, a, b) => x.fillText(s, a, b));
+    letters.upload();
+
+    trail.c.width = Math.round(W); trail.c.height = Math.round(H); path = [];
+    trail.upload();
+
+    const fd = Math.min(real, 2);
+    flakes.width = Math.round(W * fd); flakes.height = Math.round(H * fd);
+    fx.setTransform(fd, 0, 0, fd, 0, 0);
+    if (!drift.length && !calm) drift = Array.from({ length: Math.min(110, Math.round(W * H / 11000)) }, () => ({
+      x: Math.random(), y: Math.random(), r: 1 + Math.random() ** 2 * 2.8, s: Math.random() * 6.28
+    }));
+    render();
+  }
+
+  function render() {
+    const eased = 1 - (1 - reveal) ** 3;
+    gl.uniform1f(at.reveal, eased * (W + 140));
+    if (trailDirty) { trail.upload(); trailDirty = false; }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    dirty = false;
+  }
+
+  // Rake: a flattened band, then six teeth running parallel to the path.
+  function rake(px, py) {
+    const last = path[path.length - 1];
+    if (last) {
+      const dx = px - last.x, dy = py - last.y, d = Math.hypot(dx, dy);
+      if (d < 6) return;
+      if (d > 260) path = [];
+      let nx = -dy / d, ny = dx / d;
+      if (path.length > 1) {
+        nx = last.nx * .6 + nx * .4; ny = last.ny * .6 + ny * .4;
+        const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+      } else if (last) { last.nx = nx; last.ny = ny; }
+      path.push({ x: px, y: py, nx, ny });
+    } else path.push({ x: px, y: py, nx: 0, ny: 1 });
+    if (path.length > 12) path.shift();
+    if (path.length < 2) return;
+    const { x } = trail;
+    // The band starts one point later than the teeth so redraws leave no seams.
+    const band = path.length > 11 ? path.slice(1) : path;
+    const stroke = (offset, width, color, pts = path) => {
+      x.beginPath();
+      pts.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](p.x + p.nx * offset, p.y + p.ny * offset));
+      x.lineWidth = width; x.strokeStyle = color; x.stroke();
+    };
+    x.lineJoin = 'round'; x.lineCap = 'butt';
+    for (const [w, a] of [[86, .12], [81, .2], [76, .35], [71, 1]]) stroke(0, w, `rgba(0,230,0,${a})`, band);
+    for (let t = -2.5; t <= 2.5; t++) {
+      stroke(t * 12, 8, 'rgb(0,165,0)');
+      stroke(t * 12, 5.5, 'rgb(0,85,0)');
+      stroke(t * 12, 3, 'rgb(0,15,0)');
+    }
+    lastRake = performance.now();
+    trailDirty = dirty = true;
+  }
+
+  // Fresh snow slowly fills the marks back in.
+  function settle(now) {
+    if (now - lastRake > 25000 || now - lastFade < 160) return;
+    lastFade = now;
+    const { c, x } = trail;
+    if (now - lastRake > 24000) x.clearRect(0, 0, c.width, c.height);
+    else {
+      x.globalCompositeOperation = 'destination-out';
+      x.fillStyle = 'rgba(0,0,0,.025)'; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = 'source-over';
+    }
+    trailDirty = dirty = true;
+  }
+
+  function fall(now) {
+    fx.clearRect(0, 0, W, H);
+    for (const f of drift) {
+      const y = ((f.y + now * (.000012 + f.r * .000011) * 900 / H) % 1) * (H + 40) - 20;
+      const x = ((f.x + now * .0000045) % 1) * (W + 40) - 20 + Math.sin(now * .0006 + f.s) * 14;
+      fx.fillStyle = 'rgba(70,96,135,.17)';
+      fx.beginPath(); fx.arc(x + f.r * 2.6, y + f.r * 3.2, f.r * 1.15, 0, 7); fx.fill();
+      fx.fillStyle = 'rgba(255,255,255,.95)';
+      fx.beginPath(); fx.arc(x, y, f.r, 0, 7); fx.fill();
+    }
+  }
+
+  function frame(now) {
+    began ||= now;
+    if (reveal < 1) { reveal = Math.min((now - began) / 2600, 1); dirty = true; }
+    settle(now);
+    if (dirty) render();
+    fall(now);
+    requestAnimationFrame(frame);
+  }
+
+  garden.addEventListener('pointermove', e => {
+    const o = body.getBoundingClientRect();
+    for (const p of e.getCoalescedEvents?.() ?? [e]) rake(p.clientX - o.left, p.clientY - o.top);
+  });
+  for (const type of ['pointerleave', 'pointercancel', 'pointerup'])
+    garden.addEventListener(type, () => { path = []; });
+  canvas.addEventListener('webglcontextlost', () => { body.classList.remove('scene'); canvas.remove(); });
+
+  document.fonts.load('48px Pacifico').catch(() => {}).then(() => document.fonts.ready).then(() => {
+    body.classList.add('scene');
+    layout();
+    new ResizeObserver(() => { if (W !== body.clientWidth || H !== body.offsetHeight) layout(); }).observe(body);
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>
